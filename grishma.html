@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Grishma ❤️</title>
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            --text-color: #fff;
+            --heart-color: #ff4b72;
+            --btn-yes: #ff477e;
+            --btn-no: #888;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffdde1, #fcb69f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Screens Setup */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: normal;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 75, 114, 0.6);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-style: italic;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            z-index: 20;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        #startBtn {
+            background: #fff;
+            color: var(--heart-color);
+            font-size: 1.8rem;
+            animation: pulseText 2s infinite;
+        }
+
+        #yesBtn {
+            background: var(--btn-yes);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 71, 126, 0.6);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 71, 126, 0.9);
+        }
+
+        #noBtn {
+            background: #fff;
+            color: var(--btn-no);
+            position: relative;
+        }
+
+        /* Particle System (Hearts, Rain) */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Specific Animations */
+        .glow-text {
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4b72; }
+            to { text-shadow: 0 0 20px #fff, 0 0 40px #ff4b72, 0 0 60px #ff4b72; }
+        }
+
+        @keyframes pulseText {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .center-emoji {
+            font-size: 6rem;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        .pulse-ring {
+            animation: pulseRing 1.5s infinite alternate;
+            filter: drop-shadow(0 0 20px gold);
+        }
+
+        @keyframes pulseRing {
+            from { transform: scale(1); filter: drop-shadow(0 0 10px gold); }
+            to { transform: scale(1.3); filter: drop-shadow(0 0 30px gold); }
+        }
+
+        .gold-glow {
+            filter: drop-shadow(0 0 30px #ffd700);
+            animation: fadeInGlow 2s forwards;
+        }
+
+        @keyframes fadeInGlow {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .hug-anim {
+            animation: hugClose 3s forwards;
+        }
+
+        @keyframes hugClose {
+            0% { transform: scale(0.5) translateX(-50px); opacity: 0; }
+            50% { transform: scale(1.2) translateX(0); opacity: 1; }
+            100% { transform: scale(1) translateX(0); opacity: 1; filter: drop-shadow(0 0 20px #fff); }
+        }
+
+        .zoom-kiss {
+            animation: bigKiss 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            filter: drop-shadow(0 0 30px red);
+        }
+
+        @keyframes bigKiss {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(3); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* Playful Messages */
+        .playful-msg {
+            position: absolute;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            pointer-events: none;
+            z-index: 50;
+            animation: floatMsg 2s forwards;
+        }
+
+        @keyframes floatMsg {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+            80% { transform: translateY(-40px) scale(1); opacity: 1; }
+            100% { transform: translateY(-60px) scale(0.9); opacity: 0; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background-color: #f00;
+            z-index: 100;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Ambient background glow for final screen */
+        .final-glow {
+            box-shadow: inset 0 0 150px rgba(255, 255, 255, 0.8);
+            transition: box-shadow 2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_51d54bcbd9.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="kissSound">
+        <source src="https://cdn.pixabay.com/audio/2021/08/04/audio_341b5b08e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="heartbeatSound">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="celebrationSound">
+        <source src="https://cdn.pixabay.com/audio/2021/08/04/audio_12b0c7443c.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="screen-start" class="screen active">
+        <button id="startBtn">Open Your Valentine's Surprise ❤️</button>
+    </div>
+
+    <div id="screen-intro" class="screen">
+        <h1 class="glow-text">Happy Valentine’s Day, Grishma ❤️</h1>
+    </div>
+
+    <div id="screen-rose" class="screen">
+        <p>“Though I couldn’t give you roses on Rose Day…<br><br>Here are a thousand roses for the girl who blooms in my life 🌹”</p>
+    </div>
+
+    <div id="screen-propose" class="screen">
+        <p>“On Propose Day, I should have knelt before you…<br><br>So here I am, asking again with all my heart —<br><br>Will you always be mine? 💍”</p>
+        <div id="propose-ring" class="center-emoji" style="display:none;">💍</div>
+    </div>
+
+    <div id="screen-chocolate" class="screen">
+        <p>“You’re sweeter than every chocolate in this world…<br><br>And I would still choose you over all of them 🍫”</p>
+    </div>
+
+    <div id="screen-teddy" class="screen">
+        <p>“If I could, I’d be your teddy bear —<br><br>So I could stay in your arms forever 🧸”</p>
+    </div>
+
+    <div id="screen-promise" class="screen">
+        <p>“I promise to stay.<br>I promise to try.<br>I promise to choose you —<br><br>Even on the days when things aren’t easy.”</p>
+        <div id="promise-hands" class="center-emoji" style="display:none;">🤝</div>
+    </div>
+
+    <div id="screen-hug" class="screen">
+        <p>“If I were there right now…<br><br>I wouldn’t say anything.<br>I’d just hold you — tight enough to silence the world 🤗”</p>
+        <div id="hug-emoji" class="center-emoji" style="display:none;">🤗</div>
+    </div>
+
+    <div id="screen-kiss" class="screen">
+        <p>“And if I could steal one moment…<br><br>It would be this one 💋”</p>
+        <div id="kiss-emoji" class="center-emoji" style="display:none; position:absolute; z-index: 100;">💋</div>
+    </div>
+
+    <div id="screen-question" class="screen">
+        <h1 class="glow-text">Will you be my Valentine, Grishma? 💖</h1>
+        <div class="btn-container">
+            <button id="yesBtn">YES 💖</button>
+            <button id="noBtn">NO 😏</button>
+        </div>
+    </div>
+
+    <div id="screen-final" class="screen">
+        <h1 class="glow-text">I knew you would say yes 💖</h1>
+        <p style="font-size: 2rem; margin-top: 20px;">Happy Valentine’s Day, my love.<br><br>You are my favorite person in this entire universe.</p>
+    </div>
+
+    <div id="particles"></div>
+
+    <script>
+        /* --- Audio Context & Background Elements --- */
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.4;
+        const kissSound = document.getElementById('kissSound');
+        const heartbeatSound = document.getElementById('heartbeatSound');
+        const celebrationSound = document.getElementById('celebrationSound');
+
+        // Background floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'particle';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animation = `floatUp ${Math.random() * 5 + 5}s linear forwards`;
+            
+            document.getElementById('particles').appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createFloatingHeart, 500);
+
+        // Raining emoji effect generator
+        let fallInterval;
+        function createRain(emoji) {
+            clearInterval(fallInterval);
+            fallInterval = setInterval(() => {
+                const drop = document.createElement('div');
+                drop.innerHTML = emoji;
+                drop.className = 'particle';
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                drop.style.animation = `fallDown ${Math.random() * 3 + 3}s linear forwards`;
+                
+                document.body.appendChild(drop);
+                setTimeout(() => drop.remove(), 6000);
+            }, 100);
+        }
+
+        /* --- Sequence Logic --- */
+        const sequence = [
+            { id: 'screen-intro', time: 3500 },
+            { id: 'screen-rose', time: 5000, action: () => createRain('🌹') },
+            { id: 'screen-propose', time: 5000, action: () => {
+                clearInterval(fallInterval);
+                setTimeout(() => {
+                    const ring = document.getElementById('propose-ring');
+                    ring.style.display = 'inline-block';
+                    ring.classList.add('pulse-ring');
+                }, 1000);
+            }},
+            { id: 'screen-chocolate', time: 5000, action: () => {
+                document.getElementById('propose-ring').style.display = 'none';
+                createRain('🍫');
+            }},
+            { id: 'screen-teddy', time: 5000, action: () => createRain('🧸') },
+            { id: 'screen-promise', time: 5000, action: () => {
+                clearInterval(fallInterval);
+                setTimeout(() => {
+                    const hands = document.getElementById('promise-hands');
+                    hands.style.display = 'inline-block';
+                    hands.classList.add('gold-glow');
+                }, 1000);
+            }},
+            { id: 'screen-hug', time: 5000, action: () => {
+                document.getElementById('promise-hands').style.display = 'none';
+                setTimeout(() => {
+                    const hug = document.getElementById('hug-emoji');
+                    hug.style.display = 'inline-block';
+                    hug.classList.add('hug-anim');
+                    heartbeatSound.play().catch(e => console.log(e));
+                }, 500);
+            }},
+            { id: 'screen-kiss', time: 5000, action: () => {
+                document.getElementById('hug-emoji').style.display = 'none';
+                setTimeout(() => {
+                    const kiss = document.getElementById('kiss-emoji');
+                    kiss.style.display = 'inline-block';
+                    kiss.classList.add('zoom-kiss');
+                    kissSound.play().catch(e => console.log(e));
+                    
+                    // Heart burst
+                    for(let i=0; i<30; i++) {
+                        setTimeout(() => {
+                            const heart = document.createElement('div');
+                            heart.innerHTML = '💖';
+                            heart.className = 'particle';
+                            heart.style.left = '50vw';
+                            heart.style.top = '50vh';
+                            heart.style.fontSize = '30px';
+                            const angle = Math.random() * Math.PI * 2;
+                            const distance = Math.random() * 200 + 50;
+                            const tx = Math.cos(angle) * distance;
+                            const ty = Math.sin(angle) * distance;
+                            
+                            heart.style.transition = 'all 1s ease-out';
+                            document.body.appendChild(heart);
+                            
+                            setTimeout(() => {
+                                heart.style.transform = `translate(${tx}px, ${ty}px) scale(0)`;
+                                heart.style.opacity = '0';
+                            }, 50);
+                            setTimeout(() => heart.remove(), 1050);
+                        }, i * 20);
+                    }
+                }, 1500);
+            }},
+            { id: 'screen-question', time: 0, action: () => {
+                document.getElementById('kiss-emoji').style.display = 'none';
+            }} // Stops here until button clicked
+        ];
+
+        let currentIndex = 0;
+
+        function showNextScreen() {
+            if (currentIndex > 0) {
+                document.getElementById(sequence[currentIndex - 1].id).classList.remove('active');
+            }
+            
+            const currentObj = sequence[currentIndex];
+            document.getElementById(currentObj.id).classList.add('active');
+            
+            if (currentObj.action) currentObj.action();
+
+            if (currentObj.time > 0) {
+                setTimeout(() => {
+                    currentIndex++;
+                    showNextScreen();
+                }, currentObj.time);
+            }
+        }
+
+        // Start button logic to unlock audio
+        document.getElementById('startBtn').addEventListener('click', () => {
+            bgMusic.play().catch(e => console.log("Audio play failed:", e));
+            document.getElementById('screen-start').classList.remove('active');
+            showNextScreen();
+        });
+
+        /* --- Interactive Final Question Logic --- */
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const playfulMessages = [
+            "I know you wouldn’t say no, Grishma 😌",
+            "Come on… say yes 🥺",
+            "You’re stuck with me 💕",
+            "Nice try 😏",
+            "No isn’t allowed today.",
+            "Are you sure? 🤨",
+            "My heart will break 💔",
+            "Catch me if you can! 🏃‍♂️"
+        ];
+
+        function dodgeButton(e) {
+            e.preventDefault();
+            const btnRect = noBtn.getBoundingClientRect();
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Spawn floating message
+            const msg = document.createElement('div');
+            msg.className = 'playful-msg';
+            msg.innerText = playfulMessages[Math.floor(Math.random() * playfulMessages.length)];
+            
+            // Position message near center but slightly randomized
+            msg.style.left = (Math.random() * 40 + 30) + 'vw';
+            msg.style.top = (Math.random() * 40 + 30) + 'vh';
+            
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 2000);
+        }
+
+        noBtn.addEventListener('mouseover', dodgeButton);
+        noBtn.addEventListener('touchstart', dodgeButton);
+        noBtn.addEventListener('click', dodgeButton);
+
+        /* --- Yes Button & Confetti Logic --- */
+        function fireConfetti() {
+            const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ff85a1', '#fbb1bd', '#ffd700', '#ffffff'];
+            for(let i=0; i<150; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                conf.style.animationDelay = (Math.random() * 1) + 's';
+                document.body.appendChild(conf);
+            }
+        }
+
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('screen-question').classList.remove('active');
+            noBtn.style.display = 'none'; // Ensure no button is gone
+            
+            // Celebration effects
+            celebrationSound.play().catch(e => console.log(e));
+            fireConfetti();
+            document.body.classList.add('final-glow');
+            
+            setTimeout(() => {
+                document.getElementById('screen-final').classList.add('active');
+            }, 500);
+        });
+
+    </script>
+</body>
+</html>
